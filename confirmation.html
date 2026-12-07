@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmation{% endblock %}
+{% block content %}
+<div class="panel confirmation">
+    <h1>Booking Successful!</h1>
+    <h2>{{ booking.title }}</h2>
+    <p>Booking ID: #{{ booking.id }}</p>
+    <p>Theatre: {{ booking.theatre }}</p>
+    <p>Date: {{ booking.show_date }}</p>
+    <p>Show Time: {{ booking.show_time }}</p>
+    <p>Seats: {{ booking.seats }}</p>
+    <h2>Total Amount: ₹{{ booking.total_amount }}</h2>
+    <a href="{{ url_for('history') }}" class="button">View Bookings</a>
+    <a href="{{ url_for('index') }}" class="button">Back to Home</a>
+</div>
+{% endblock %}

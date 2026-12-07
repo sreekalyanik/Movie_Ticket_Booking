@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Booking History{% endblock %}
+{% block content %}
+<h1>My Booking History</h1>
+{% if bookings %}
+    {% for booking in bookings %}
+    <div class="history-card">
+        <h3>{{ booking.title }}</h3>
+        <p>Booking ID: #{{ booking.id }}</p>
+        <p>Date: {{ booking.show_date }}</p>
+        <p>Time: {{ booking.show_time }}</p>
+        <p>Theatre: {{ booking.theatre }}</p>
+        <p>Seats: {{ booking.seats }}</p>
+        <h3>Amount: ₹{{ booking.total_amount }}</h3>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>You have not booked any tickets yet.</p>
+    <a href="{{ url_for('index') }}" class="button">Browse Movies</a>
+{% endif %}
+{% endblock %}

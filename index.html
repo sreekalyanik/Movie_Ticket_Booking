@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Movies | CineBook{% endblock %}
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">YOUR MOVIE NIGHT STARTS HERE</p>
+        <h1>Find your next <span>big-screen</span> experience.</h1>
+        <p>Browse movies, choose seats and book tickets online.</p>
+        <a class="button" href="#movies">Explore Movies</a>
+    </div>
+    <div class="hero-art">🍿</div>
+</section>
+
+<section id="movies">
+    <h2>Now Showing</h2>
+    <div class="movie-grid">
+        {% for movie in movies %}
+        <div class="movie-card">
+            <img src="{{ movie.poster }}" alt="{{ movie.title }}"
+                 onerror="this.style.display='none'">
+            <div class="movie-info">
+                <h3>{{ movie.title }}</h3>
+                <p>{{ movie.genre }}</p>
+                <p>{{ movie.duration }}</p>
+                <p>{{ movie.language }}</p>
+                <a class="button"
+                   href="{{ url_for('movie_details', movie_id=movie.id) }}">
+                    View Shows
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <p>No movies are currently available.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

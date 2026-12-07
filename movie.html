@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }}{% endblock %}
+{% block content %}
+<div class="detail-layout">
+    <img class="detail-poster" src="{{ movie.poster }}" alt="{{ movie.title }}"
+         onerror="this.style.display='none'">
+    <div>
+        <h1>{{ movie.title }}</h1>
+        <p>{{ movie.genre }}</p>
+        <p>{{ movie.duration }}</p>
+        <p>{{ movie.language }}</p>
+        <p>{{ movie.description }}</p>
+        <h2>Available Shows</h2>
+        {% for show in shows %}
+        <div class="show-row">
+            <div>
+                <strong>{{ show.show_date }}</strong>
+                <p>{{ show.show_time }}</p>
+                <p>{{ show.theatre }}</p>
+                <strong>₹{{ show.price }}</strong>
+            </div>
+            <a class="button" href="{{ url_for('book', show_id=show.id) }}">
+                Select Seats
+            </a>
+        </div>
+        {% else %}
+        <p>No shows available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

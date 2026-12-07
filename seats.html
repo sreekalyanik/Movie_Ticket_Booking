@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Select Seats{% endblock %}
+{% block content %}
+<div class="booking-header">
+    <h1>Select Your Seats</h1>
+    <p>{{ show.title }}</p>
+    <p>{{ show.show_date }} | {{ show.show_time }}</p>
+    <p>Ticket Price: ₹{{ show.price }}</p>
+</div>
+
+<form method="POST" class="panel">
+    <div class="screen">SCREEN THIS WAY</div>
+    <div class="seat-grid">
+        {% for row in "ABCDEF" %}
+        <div class="seat-row">
+            <span>{{ row }}</span>
+            {% for number in range(1, 9) %}
+                {% set seat = row ~ number %}
+                <label class="seat {% if seat in occupied %}occupied{% endif %}">
+                    <input type="checkbox" name="seats" value="{{ seat }}"
+                           {% if seat in occupied %}disabled{% endif %}>
+                    <span>{{ number }}</span>
+                </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="legend">
+        <span>🟦 Available</span>
+        <span>🟥 Selected</span>
+        <span>⬛ Booked</span>
+    </div>
+
+    <div class="checkout">
+        <h3>Total: ₹<span id="total">0</span></h3>
+        <button type="submit" class="button">Confirm Booking</button>
+    </div>
+</form>
+
+<script>
+const price = {{ show.price }};
+const seats = document.querySelectorAll('input[name="seats"]');
+
+function calculateTotal() {
+    let count = 0;
+    seats.forEach(function(seat) {
+        if (seat.checked) count++;
+    });
+    document.getElementById("total").innerText = count * price;
+}
+
+seats.forEach(function(seat) {
+    seat.addEventListener("change", calculateTotal);
+});
+</script>
+{% endblock %}

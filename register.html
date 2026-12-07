@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="form-wrap">
+    <form method="POST" class="panel">
+        <h2>Create Account</h2>
+        <label>Full Name
+            <input type="text" name="name" required placeholder="Enter your name">
+        </label>
+        <label>Email
+            <input type="email" name="email" required placeholder="Enter your email">
+        </label>
+        <label>Password
+            <input type="password" name="password" minlength="6" required
+                   placeholder="Enter password">
+        </label>
+        <button type="submit" class="button full">Register</button>
+        <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+    </form>
+</div>
+{% endblock %}
